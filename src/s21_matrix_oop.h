@@ -94,7 +94,7 @@ class S21Matrix {
    *
    * @param other matrix to add
    *
-   * @throws std::logical_error if matrices have different sizes
+   * @throws std::logic_error if matrices have different sizes
    */
   void SumMatrix(const S21Matrix &other);
 
@@ -103,7 +103,7 @@ class S21Matrix {
    *
    * @param other matrix to subtract
    *
-   * @throws std::logical_error if matrices have different sizes
+   * @throws std::logic_error if matrices have different sizes
    */
   void SubMatrix(const S21Matrix &other);
 
@@ -119,7 +119,7 @@ class S21Matrix {
    *
    * @param other matrix to multiply by
    *
-   * @throws std::logical_error operation is not possible
+   * @throws std::logic_error operation is not possible
    */
   void MulMatrix(const S21Matrix &other);
 
@@ -165,7 +165,7 @@ class S21Matrix {
    *
    * @returns matrix after addition
    *
-   * @throws std::logical_error if matrices have different sizes
+   * @throws std::logic_error if matrices have different sizes
    * @throws std::bad_alloc if memory allocation fails
    */
   S21Matrix operator+(const S21Matrix &other) const;
@@ -177,7 +177,7 @@ class S21Matrix {
    *
    * @returns matrix after subtraction
    *
-   * @throws std::logical_error if matrices have different sizes
+   * @throws std::logic_error if matrices have different sizes
    * @throws std::bad_alloc if memory allocation fails
    */
   S21Matrix operator-(const S21Matrix &other) const;
@@ -189,7 +189,7 @@ class S21Matrix {
    *
    * @returns matrix after multiplication
    *
-   * @throws std::logical_error operation is not possible
+   * @throws std::logic_error operation is not possible
    * @throws std::bad_alloc if memory allocation fails
    */
   S21Matrix operator*(const S21Matrix &other) const;
@@ -232,7 +232,7 @@ class S21Matrix {
    *
    * @returns matrix reference after addition
    *
-   * @throws std::logical_error if matrices have different sizes
+   * @throws std::logic_error if matrices have different sizes
    */
   S21Matrix &operator+=(const S21Matrix &other);
 
@@ -243,7 +243,7 @@ class S21Matrix {
    *
    * @returns matrix reference after subtraction
    *
-   * @throws std::logical_error if matrices have different sizes
+   * @throws std::logic_error if matrices have different sizes
    */
   S21Matrix &operator-=(const S21Matrix &other);
 
@@ -254,7 +254,7 @@ class S21Matrix {
    *
    * @returns matrix reference after multiplication
    *
-   * @throws std::logical_error operation is not possible
+   * @throws std::logic_error operation is not possible
    * @throws std::bad_alloc if memory allocation fails
    */
   S21Matrix &operator*=(const S21Matrix &other);
