@@ -57,3 +57,18 @@ TEST(Determinant, NotSquare) {
 
   EXPECT_THROW(m1.Determinant(), std::logic_error);
 }
+
+TEST(Determinant, ThreeByThree2) {
+  S21Matrix m1(3, 3);
+  m1(0, 0) = 6;
+  m1(0, 1) = 2;
+  m1(0, 2) = 1;
+  m1(1, 0) = -8;
+  m1(1, 1) = 1;
+  m1(1, 2) = 9.5;
+  m1(2, 0) = 7;
+  m1(2, 1) = -4;
+  m1(2, 2) = 4;
+
+  EXPECT_EQ(m1.Determinant(), 474);
+}
