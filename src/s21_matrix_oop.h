@@ -87,7 +87,7 @@ class S21Matrix {
    *
    * @returns true if matrices are equal
    */
-  bool EqMatrix(const S21Matrix &other);
+  bool EqMatrix(const S21Matrix &other) const;
 
   /**
    * Adds the second matrix to the current one
@@ -128,7 +128,7 @@ class S21Matrix {
    *
    * @returns transpose of the current matrix
    */
-  S21Matrix Transpose();
+  S21Matrix Transpose() const;
 
   /**
    * Calculates the algebraic addition matrix of the current one
@@ -137,7 +137,7 @@ class S21Matrix {
    *
    * @throws std::logic_error if matrix is not square
    */
-  S21Matrix CalcComplements();
+  S21Matrix CalcComplements() const;
 
   /**
    * Calculates the determinant of the current matrix
@@ -146,7 +146,7 @@ class S21Matrix {
    *
    * @throws std::logic_error if matrix is not square
    */
-  double Determinant();
+  double Determinant() const;
 
   /**
    * Calculates the inverse matrix of the current one
@@ -156,7 +156,7 @@ class S21Matrix {
    * @throws std::logic_error if matrix is not square
    * @throws std::runtime_error if determinant is 0
    */
-  S21Matrix InverseMatrix();
+  S21Matrix InverseMatrix() const;
 
   /**
    * Adds the second matrix to the current one
@@ -168,7 +168,7 @@ class S21Matrix {
    * @throws std::logical_error if matrices have different sizes
    * @throws std::bad_alloc if memory allocation fails
    */
-  S21Matrix operator+(const S21Matrix &other);
+  S21Matrix operator+(const S21Matrix &other) const;
 
   /**
    * Subtracts the second matrix from the current one
@@ -180,7 +180,7 @@ class S21Matrix {
    * @throws std::logical_error if matrices have different sizes
    * @throws std::bad_alloc if memory allocation fails
    */
-  S21Matrix operator-(const S21Matrix &other);
+  S21Matrix operator-(const S21Matrix &other) const;
 
   /**
    * Multiplies the current matrix by another matrix
@@ -192,7 +192,7 @@ class S21Matrix {
    * @throws std::logical_error operation is not possible
    * @throws std::bad_alloc if memory allocation fails
    */
-  S21Matrix operator*(const S21Matrix &other);
+  S21Matrix operator*(const S21Matrix &other) const;
 
   /**
    * Multiplies the current matrix by a number
@@ -202,7 +202,7 @@ class S21Matrix {
    * @returns matrix after multiplication
    * @throws std::bad_alloc if memory allocation fails
    */
-  S21Matrix operator*(const double num);
+  S21Matrix operator*(const double num) const;
 
   /**
    * Compares matrices for equality
@@ -211,7 +211,7 @@ class S21Matrix {
    *
    * @returns true if matrices are equal
    */
-  bool operator==(const S21Matrix &other);
+  bool operator==(const S21Matrix &other) const;
 
   /**
    * Assigns the second matrix to the current one
@@ -282,8 +282,8 @@ class S21Matrix {
   double &operator()(int i, int j);
 
  private:
-  double DoLaplaceExpansion();
-  S21Matrix MakeMinorMatrix(int i, int j);
+  double DoLaplaceExpansion() const;
+  S21Matrix MakeMinorMatrix(int i, int j) const;
 };
 
 #endif

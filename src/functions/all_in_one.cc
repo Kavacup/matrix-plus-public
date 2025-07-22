@@ -100,7 +100,7 @@ void S21Matrix::SetCols(int cols) {
   matrix_ = new_matrix;
 }
 
-bool S21Matrix::EqMatrix(const S21Matrix &other) {
+bool S21Matrix::EqMatrix(const S21Matrix &other) const {
   bool result = true;
   if (rows_ != other.rows_ || cols_ != other.cols_) result = false;
   for (int i = 0; i < rows_ && result; i++) {
@@ -157,7 +157,7 @@ void S21Matrix::MulMatrix(const S21Matrix &other) {
   *this = result;
 }
 
-S21Matrix S21Matrix::Transpose() {
+S21Matrix S21Matrix::Transpose() const {
   S21Matrix result(cols_, rows_);
   for (int i = 0; i < rows_; i++) {
     for (int j = 0; j < cols_; j++) {
@@ -167,7 +167,7 @@ S21Matrix S21Matrix::Transpose() {
   return result;
 }
 
-S21Matrix S21Matrix::CalcComplements() {
+S21Matrix S21Matrix::CalcComplements() const {
   if (rows_ != cols_) throw std::logic_error("Matrix is not square");
   S21Matrix result(rows_, cols_);
   for (int i = 0; i < rows_; i++) {
@@ -181,7 +181,7 @@ S21Matrix S21Matrix::CalcComplements() {
   return result;
 }
 
-double S21Matrix::Determinant() {
+double S21Matrix::Determinant() const {
   if (rows_ != cols_) throw std::logic_error("Matrix is not square");
   double result;
   if (rows_ == 1) {
@@ -195,7 +195,7 @@ double S21Matrix::Determinant() {
   return result;
 }
 
-double S21Matrix::DoLaplaceExpansion() {
+double S21Matrix::DoLaplaceExpansion() const {
   double result = 0;
   for (int i = 0; i < rows_; i++) {
     S21Matrix minor_matrix = MakeMinorMatrix(i, 0);
@@ -206,7 +206,7 @@ double S21Matrix::DoLaplaceExpansion() {
   return result;
 }
 
-S21Matrix S21Matrix::MakeMinorMatrix(int i, int j) {
+S21Matrix S21Matrix::MakeMinorMatrix(int i, int j) const {
   S21Matrix result(rows_ - 1, cols_ - 1);
   for (int k = 0, ii = 0; k < rows_; k++) {
     if (k == i) continue;
@@ -220,7 +220,7 @@ S21Matrix S21Matrix::MakeMinorMatrix(int i, int j) {
   return result;
 }
 
-S21Matrix S21Matrix::InverseMatrix() {
+S21Matrix S21Matrix::InverseMatrix() const {
   if (rows_ != cols_) throw std::logic_error("Matrix is not square");
   double det = Determinant();
   if (det == 0) throw std::runtime_error("Determinant is 0");
@@ -229,31 +229,33 @@ S21Matrix S21Matrix::InverseMatrix() {
   return result;
 }
 
-S21Matrix S21Matrix::operator+(const S21Matrix &other) {
+S21Matrix S21Matrix::operator+(const S21Matrix &other) const {
   S21Matrix result(*this);
   result.SumMatrix(other);
   return result;
 }
 
-S21Matrix S21Matrix::operator-(const S21Matrix &other) {
+S21Matrix S21Matrix::operator-(const S21Matrix &other) const {
   S21Matrix result(*this);
   result.SubMatrix(other);
   return result;
 }
 
-S21Matrix S21Matrix::operator*(const S21Matrix &other) {
+S21Matrix S21Matrix::operator*(const S21Matrix &other) const {
   S21Matrix result(*this);
   result.MulMatrix(other);
   return result;
 }
 
-S21Matrix S21Matrix::operator*(const double num) {
+S21Matrix S21Matrix::operator*(const double num) const {
   S21Matrix result(*this);
   result.MulNumber(num);
   return result;
 }
 
-bool S21Matrix::operator==(const S21Matrix &other) { return EqMatrix(other); }
+bool S21Matrix::operator==(const S21Matrix &other) const {
+  return EqMatrix(other);
+}
 
 S21Matrix &S21Matrix::operator=(const S21Matrix &other) {
   if (this != &other) {
