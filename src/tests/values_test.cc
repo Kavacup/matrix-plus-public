@@ -61,3 +61,18 @@ TEST(SetValue, lowerBoth) {
     }
   }
 }
+
+TEST(GetValue, OOB) {
+  S21Matrix m;
+  EXPECT_THROW(m(1, 6), std::out_of_range);
+  EXPECT_THROW(m(-1, 1), std::out_of_range);
+  EXPECT_THROW(m(1, -1), std::out_of_range);
+  EXPECT_THROW(m(6, 1), std::out_of_range);
+  EXPECT_THROW(m(-1, -1), std::out_of_range);
+}
+
+TEST(SetSizes, OOB) {
+  S21Matrix m;
+  EXPECT_THROW(m.SetRows(0), std::invalid_argument);
+  EXPECT_THROW(m.SetCols(0), std::invalid_argument);
+}
