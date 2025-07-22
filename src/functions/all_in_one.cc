@@ -229,6 +229,7 @@ S21Matrix S21Matrix::InverseMatrix() const {
   double det = Determinant();
   if (det == 0) throw std::runtime_error("Determinant is 0");
   S21Matrix result = CalcComplements();
+  result = result.Transpose();  // adjoint
   result.MulNumber(1 / det);
   return result;
 }
