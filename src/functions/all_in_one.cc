@@ -59,7 +59,7 @@ void S21Matrix::SetRows(int rows) {
     }
   }
 
-  for (int i = 0; i < rows_; i++) {
+  for (int i = 0; i < rows; i++) {
     for (int j = 0; j < cols_; j++) {
       new_matrix[i][j] = matrix_[i][j];
     }
@@ -86,7 +86,7 @@ void S21Matrix::SetCols(int cols) {
   }
 
   for (int i = 0; i < rows_; i++) {
-    for (int j = 0; j < cols_; j++) {
+    for (int j = 0; j < cols; j++) {
       new_matrix[i][j] = matrix_[i][j];
     }
   }
