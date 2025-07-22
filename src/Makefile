@@ -30,7 +30,7 @@ test:
 	mkdir -p $(BUILD_F)
 	cmake -S . -B $(BUILD_F) -DCMAKE_BUILD_TYPE=Debug -DENABLE_COVERAGE=OFF
 	cmake --build $(BUILD_F)
-	cd $(BUILD_F) && ctest
+	cd $(BUILD_F) && ctest --output-on-failure
 
 gcov_report:
 	cmake -S . -B $(BUILD_F) -DCMAKE_BUILD_TYPE=Debug -DENABLE_COVERAGE=ON
