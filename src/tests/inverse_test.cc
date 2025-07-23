@@ -50,13 +50,7 @@ TEST(Inverse, test3) {
   m2(2, 2) = 11.0 / 237;
 
   S21Matrix m3 = m1.InverseMatrix();
-  EXPECT_EQ(m3.GetRows(), m2.GetRows());
-  EXPECT_EQ(m3.GetCols(), m2.GetCols());
-  for (int i = 0; i < m3.GetRows(); i++) {
-    for (int j = 0; j < m3.GetCols(); j++) {
-      EXPECT_NEAR(m3(i, j), m2(i, j), 1e-6);
-    }
-  }
+  EXPECT_TRUE(m3.EqMatrix(m2));
 }
 
 TEST(Inverse, test4) {

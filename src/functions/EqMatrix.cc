@@ -1,3 +1,5 @@
+#include <cmath>
+#include <limits>
 #include <stdexcept>
 
 #include "../s21_matrix_oop.h"
@@ -7,7 +9,8 @@ bool S21Matrix::EqMatrix(const S21Matrix &other) const {
   if (rows_ != other.rows_ || cols_ != other.cols_) result = false;
   for (int i = 0; i < rows_ && result; i++) {
     for (int j = 0; j < cols_ && result; j++) {
-      if (matrix_[i][j] != other.matrix_[i][j]) result = false;
+      double diff = std::abs(matrix_[i][j] - other.matrix_[i][j]);
+      if (diff > std::numeric_limits<double>::epsilon()) result = false;
     }
   }
   return result;
