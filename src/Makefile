@@ -54,7 +54,7 @@ ifeq ($(OS),Linux)
 	grep -n "ERROR SUMMARY:" $(BUILD_F)/valgrind.log | grep -v "0 errors" ||:
 endif
 
-cppcheck: $(SRC_FILES) s21_matrix_oop.h
-	cppcheck --enable=all --std=c++20 --suppress=missingIncludeSystem $^
+clang: .clang-format
+	clang-format --verbose -i tests/*.cc functions/*.cc s21_matrix_oop.h
 
 .PHONY: all clean rebuild debug memleak gcov_report
