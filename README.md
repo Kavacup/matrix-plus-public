@@ -2,7 +2,7 @@
 
 Implementation of the s21_matrix_oop.h library.
 
-```
+```cpp
 class S21Matrix {
     private:
         // Attributes
